@@ -1,0 +1,9 @@
+services:
+  frontend:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-}
+    ports:
+      - "${BEFORE_CUT_PORT:-3000}:3000"
+    restart: unless-stopped
