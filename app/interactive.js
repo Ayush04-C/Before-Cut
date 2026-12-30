@@ -68,7 +68,23 @@ export function ContactForm() {
       "Channel: " + String(fields.get("channel")).trim(),
       "Name: " + String(fields.get("name")).trim(),
     ].join("\n");
-    window.location.href = "mailto:" + contactEmail + "?subject=" + encodeURIComponent("Content review enquiry") + "&body=" + encodeURIComponent(body);
+    const subject = "Content review enquiry";
+
+    if (event.nativeEvent.submitter?.value === "email-app") {
+      const mailto = "mailto:" + contactEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      window.location.assign(mailto);
+      return;
+    }
+
+    const gmail = new URL("https://mail.google.com/mail/");
+    gmail.search = new URLSearchParams({
+      view: "cm",
+      fs: "1",
+      to: contactEmail,
+      su: subject,
+      body,
+    }).toString();
+    window.location.assign(gmail.href);
   }
 
   return (
@@ -79,8 +95,8 @@ export function ContactForm() {
       </div>
       <label>What would you like us to review?<textarea name="message" required rows={4} maxLength={1500} /></label>
       <div className="form-actions">
-        <button className="button primary" type="submit">Open email draft <ArrowUpRight size={16} /></button>
-        <a className="text-link" href={"mailto:" + contactEmail}>Email us directly</a>
+        <button className="button primary" type="submit">Open Gmail draft <ArrowUpRight size={16} /></button>
+        <button className="button outline" type="submit" value="email-app">Use another email app</button>
       </div>
     </form>
   );

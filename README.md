@@ -2,7 +2,7 @@
 
 Before Cut is a pre-publication review service for video creators. We help creators verify factual claims, trace footage, and check how sensitive topics are framed before an episode or Short goes live.
 
-This repository contains the Next.js landing page, an interactive fictional sample report, and a contact form that opens a prefilled draft in the visitor's email app.
+This repository contains the Next.js landing page, an interactive fictional sample report, and a contact form that opens a prefilled draft in Gmail. Visitors can use their default email app instead. They review and send the message from their own account.
 
 ## Run with Docker Compose
 
